@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Power BI Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+            background: #ffffff;
+        }
+
+        iframe {
+            display: block;
+            width: 100%;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <iframe
+        id="powerbi"
+        title="Power BI Dashboard"
+        allowfullscreen>
+    </iframe>
+
+    <script>
+
+        // Replace with your Publish to Web URLs
+        const desktopURL = "https://app.powerbi.com/view?r=eyJrIjoiZjA2NGYyOWEtZWRhMS00ZjczLTlhYzYtNDczZTI0M2VjMWUzIiwidCI6IjQxMTFlMGYwLTNlMzMtNDIwYi05NmFlLTI3MGM4NTBmMzExMCJ9";
+        const mobileURL = "https://app.powerbi.com/view?r=eyJrIjoiNTcxMjU3MTktZmVjNy00ZmU3LWE4YjAtOGRiOTVkZTkxZWYyIiwidCI6IjQxMTFlMGYwLTNlMzMtNDIwYi05NmFlLTI3MGM4NTBmMzExMCJ9";
+
+        // Mobile canvas dimensions
+        const mobileWidth = 390;
+        const mobileHeight = 844;
+
+        // Power BI navigation bar
+        const footerHeight = 56;
+
+        const report = document.getElementById("powerbi");
+
+        function resizeReport() {
+
+            const width = document.documentElement.clientWidth;
+            const isMobile = width <= 768;
+
+            const url = isMobile ? mobileURL : desktopURL;
+
+            if (report.getAttribute("src") !== url) {
+                report.src = url;
+            }
+
+            if (isMobile) {
+
+                const scale = width / mobileWidth;
+
+                report.style.height =
+                    (mobileHeight * scale + footerHeight) + "px";
+
+            } else {
+
+                report.style.height = "100dvh";
+
+            }
+        }
+
+        window.addEventListener("resize", resizeReport);
+
+        resizeReport();
+
+    </script>
+
+</body>
+</html>
